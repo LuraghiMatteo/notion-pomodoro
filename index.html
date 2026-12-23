@@ -1,342 +1,264 @@
 <!DOCTYPE html>
 <html lang="it">
+
 <head>
-  <meta charset="UTF-8" />
-  <!-- Evita scaling anomali quando la pagina viene ridimensionata dentro l'iframe di Notion -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pomodoro Timer</title>
+    <meta charset="UTF-8" />
+    <!-- Evita scaling anomali quando la pagina viene ridimensionata dentro l'iframe di Notion -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro Timer</title>
 
-  <!-- Font caricati da Google Fonts (usati dal selettore nella tab General) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Lora:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+    <!-- Font caricati da Google Fonts (usati dal selettore nella tab General) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Lora:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
 
-  <!-- Fogli di stile divisi per responsabilità (mantieni questo ordine) -->
-  <link rel="stylesheet" href="./css/base.css" />
-  <link rel="stylesheet" href="./css/themes.css" />
-  <link rel="stylesheet" href="./css/timer.css" />
-  <link rel="stylesheet" href="./css/settings.css" />
-  <link rel="stylesheet" href="./css/forms.css" />
+    <!-- Fogli di stile divisi per responsabilità (mantieni questo ordine) -->
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/themes.css" />
+    <link rel="stylesheet" href="./css/timer.css" />
+    <link rel="stylesheet" href="./css/settings.css" />
+    <link rel="stylesheet" href="./css/forms.css" />
 
-  <!-- Script js-->
-  <script src="./js/logic.js" defer></script>
+    <!-- Script js-->
+    <script src="./js/logic.js" defer></script>
 </head>
 
 <!-- data-theme e data-font definiscono lo stile attivo all'avvio -->
-<body data-theme="seoul" data-font="space-grotesk">
-  <!-- Velatura scura sopra lo sfondo per mantenere il testo bianco sempre leggibile -->
-  <div class="bg-overlay" aria-hidden="true"></div>
 
-  <!-- =========================================================
+<body data-theme="seoul" data-font="space-grotesk">
+    <!-- Velatura scura sopra lo sfondo per mantenere il testo bianco sempre leggibile -->
+    <div class="bg-overlay" aria-hidden="true"></div>
+
+    <!-- =========================================================
        SCHERMATA PRINCIPALE DEL TIMER
        ========================================================= -->
-  <main class="timer-card">
-    <!-- Riga 1: selezione modalità -->
-    <nav class="modes" aria-label="Modalità timer">
-      <!-- Contenitore dedicato a "pomodoro" + i 4 pallini sottostanti -->
-      <div class="mode-with-dots">
-        <button type="button" class="mode-btn active" data-mode="work">
-          pomodoro
-        </button>
+    <main class="timer-card">
+        <!-- Riga 1: selezione modalità -->
+        <nav class="modes" aria-label="Modalità timer">
+            <!-- Contenitore dedicato a "pomodoro" + i 4 pallini sottostanti -->
+            <div class="mode-with-dots">
+                <button type="button" class="mode-btn active" data-mode="work">
+                    pomodoro
+                </button>
 
-        <!-- Pallini della sequenza 4x: la classe .filled indica una sessione completata -->
-        <div id="pomodoro-dots" class="pomodoro-dots" aria-label="Sessioni completate">
-          <span class="dot filled"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
+                <!-- Pallini della sequenza 4x: la classe .filled indica una sessione completata -->
+                <div id="pomodoro-dots" class="pomodoro-dots" aria-label="Sessioni completate">
+                    <span class="dot filled"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+
+            <button type="button" class="mode-btn" data-mode="short">
+                short break
+            </button>
+
+            <button type="button" class="mode-btn" data-mode="long">
+                long break
+            </button>
+        </nav>
+
+        <!-- Riga 2: orologio centrale -->
+        <time id="display" class="display">25:00</time>
+
+        <!-- Riga 3: controlli principali -->
+        <div class="controls">
+            <button type="button" id="start-btn" class="start-btn">start</button>
+
+            <!-- Icona Reset -->
+            <button type="button" id="reset-btn" class="icon-btn" aria-label="Azzera timer" title="Reset">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                    <path d="M21 3v5h-5" />
+                </svg>
+            </button>
+
+            <!-- Icona Impostazioni (ingranaggio) -->
+            <button type="button" id="settings-btn" class="icon-btn" aria-label="Impostazioni" title="Settings">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z" />
+                </svg>
+            </button>
         </div>
-      </div>
+    </main>
 
-      <button type="button" class="mode-btn" data-mode="short">
-        short break
-      </button>
-
-      <button type="button" class="mode-btn" data-mode="long">
-        long break
-      </button>
-    </nav>
-
-    <!-- Riga 2: orologio centrale -->
-    <time id="display" class="display">25:00</time>
-
-    <!-- Riga 3: controlli principali -->
-    <div class="controls">
-      <button type="button" id="start-btn" class="start-btn">start</button>
-
-      <!-- Icona Reset -->
-      <button type="button" id="reset-btn" class="icon-btn" aria-label="Azzera timer" title="Reset">
-        <svg
-          width="30"
-          height="30"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.4"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
-          <path d="M21 3v5h-5" />
-        </svg>
-      </button>
-
-      <!-- Icona Impostazioni (ingranaggio) -->
-      <button type="button" id="settings-btn" class="icon-btn" aria-label="Impostazioni" title="Settings">
-        <svg
-          width="32"
-          height="32"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z" />
-        </svg>
-      </button>
-    </div>
-  </main>
-
-  <!-- =========================================================
+    <!-- =========================================================
        MODALE IMPOSTAZIONI (<dialog> nativo HTML5)
-       Suggerimento anteprima: aggiungi temporaneamente "open"
-       sul tag <dialog> per vederla aperta senza JavaScript.
        ========================================================= -->
-  <dialog id="settings-dialog" class="settings-dialog" aria-label="Impostazioni timer">
-    <form id="settings-form" class="settings-form" method="dialog">
-      <!-- Corpo principale a 2 colonne: menu laterale + contenuto tab -->
-      <div class="settings-body">
-        <!-- Sidebar sinistra -->
-        <aside class="settings-nav" role="tablist" aria-label="Sezioni impostazioni">
-          <button
-            type="button"
-            class="tab-btn active"
-            data-tab="general"
-            role="tab"
-            aria-selected="true"
-          >
-            General
-          </button>
-          <button
-            type="button"
-            class="tab-btn"
-            data-tab="timers"
-            role="tab"
-            aria-selected="false"
-          >
-            Timers
-          </button>
-          <button
-            type="button"
-            class="tab-btn"
-            data-tab="sounds"
-            role="tab"
-            aria-selected="false"
-          >
-            Sounds
-          </button>
-        </aside>
+    <dialog id="settings-dialog" class="settings-dialog" aria-label="Impostazioni timer">
+        <form id="settings-form" class="settings-form" method="dialog">
+            <!-- Corpo principale a 2 colonne: menu laterale + contenuto tab -->
+            <div class="settings-body">
+                <!-- Sidebar sinistra -->
+                <aside class="settings-nav" role="tablist" aria-label="Sezioni impostazioni">
+                    <button type="button" class="tab-btn active" data-tab="general" role="tab" aria-selected="true">
+                        General
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="timers" role="tab" aria-selected="false">
+                        Timers
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="sounds" role="tab" aria-selected="false">
+                        Sounds
+                    </button>
+                </aside>
 
-        <!-- Area destra: contiene i 3 pannelli (solo uno visibile alla volta) -->
-        <div class="settings-panels">
-          <!-- TAB 1: GENERAL -->
-          <section class="tab-panel" data-panel="general" role="tabpanel">
-            <div class="field-group">
-              <label for="theme-select" class="field-label">Select theme:</label>
-              <select id="theme-select" name="theme" class="field-select">
-                <option value="seoul" selected>Seoul Sunrise</option>
-                <option value="dark">Minimal Dark (Notion)</option>
-                <option value="midnight">Midnight Blue</option>
-                <option value="forest">Forest Dusk</option>
-                <option value="custom">Custom background...</option>
-              </select>
+                <!-- Area destra: contiene i 3 pannelli (solo uno visibile alla volta) -->
+                <div class="settings-panels">
+                    <!-- TAB 1: GENERAL -->
+                    <section class="tab-panel" data-panel="general" role="tabpanel">
+                        <div class="field-group">
+                            <label for="theme-select" class="field-label">Select theme:</label>
+                            <select id="theme-select" name="theme" class="field-select">
+                                <option value="seoul" selected>Seoul Sunrise</option>
+                                <option value="dark">Minimal Dark (Notion)</option>
+                                <option value="midnight">Midnight Blue</option>
+                                <option value="forest">Forest Dusk</option>
+                                <option value="custom">Custom background...</option>
+                            </select>
+                        </div>
+
+                        <!-- Rimuovi l'attributo "hidden" quando l'utente sceglie "custom" -->
+                        <div id="custom-bg-group" class="field-group" hidden>
+                            <label for="custom-bg-input" class="field-label">Upload background image:</label>
+                            <input type="file" id="custom-bg-input" name="customBg" class="field-file"
+                                accept="image/*" />
+                            <small class="field-hint">Formati consigliati: .webp, .jpg, .png</small>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="font-select" class="field-label">Select font:</label>
+                            <select id="font-select" name="font" class="field-select">
+                                <option value="space-grotesk" selected>Space Grotesk</option>
+                                <option value="inter">Inter</option>
+                                <option value="poppins">Poppins</option>
+                                <option value="jetbrains-mono">JetBrains Mono</option>
+                                <option value="lora">Lora (Serif)</option>
+                            </select>
+                        </div>
+
+                        <!-- Toggle notifiche browser -->
+                        <label class="toggle-row" for="notify-toggle">
+                            <span class="toggle-switch">
+                                <input type="checkbox" id="notify-toggle" name="notifications" class="toggle-input" />
+                                <span class="toggle-slider" aria-hidden="true"></span>
+                            </span>
+                            <span class="toggle-content">
+                                <span class="toggle-title">
+                                    Show browser notification when timer finishes
+                                </span>
+                            </span>
+                        </label>
+                    </section>
+
+                    <!-- TAB 2: TIMERS -->
+                    <section class="tab-panel" data-panel="timers" role="tabpanel" hidden>
+                        <div class="field-group">
+                            <label for="pomodoro-input" class="field-label">Pomodoro</label>
+                            <input type="number" id="pomodoro-input" name="pomodoro" class="field-input" value="25"
+                                min="1" max="180" required />
+                            <small class="field-hint">minutes</small>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="short-break-input" class="field-label">Short Break</label>
+                            <input type="number" id="short-break-input" name="shortBreak" class="field-input" value="5"
+                                min="1" max="60" required />
+                            <small class="field-hint">minutes</small>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="long-break-input" class="field-label">Long Break</label>
+                            <input type="number" id="long-break-input" name="longBreak" class="field-input" value="10"
+                                min="1" max="90" required />
+                            <small class="field-hint">minutes</small>
+                        </div>
+
+                        <!-- Toggle sequenza automatica 4x -->
+                        <label class="toggle-row" for="sequence-toggle">
+                            <span class="toggle-switch">
+                                <input type="checkbox" id="sequence-toggle" name="useSequence" class="toggle-input" />
+                                <span class="toggle-slider" aria-hidden="true"></span>
+                            </span>
+                            <span class="toggle-content">
+                                <span class="toggle-title">
+                                    Use the Pomodoro sequence: Pomodoro &rarr; short break, repeat 4x, then one long
+                                    break
+                                </span>
+                                <small class="field-hint">
+                                    Number of Pomodoros complete is indicated with dots under 'Pomodoro'
+                                </small>
+                            </span>
+                        </label>
+                    </section>
+
+                    <!-- TAB 3: SOUNDS -->
+                    <section class="tab-panel" data-panel="sounds" role="tabpanel" hidden>
+                        <div class="field-group">
+                            <label for="sound-select" class="field-label">Select alert sound:</label>
+                            <div class="select-with-btn">
+                                <select id="sound-select" name="sound" class="field-select">
+                                    <option value="bell" selected>Bell</option>
+                                    <option value="chime">Soft Chime</option>
+                                    <option value="digital">Digital Beep</option>
+                                    <option value="lofi">Lo-Fi Ping</option>
+                                    <option value="custom">Custom sound...</option>
+                                </select>
+                                <button type="button" id="test-sound-btn" class="secondary-btn">Test</button>
+                            </div>
+                        </div>
+
+                        <!-- Rimuovi l'attributo "hidden" quando l'utente sceglie "custom" -->
+                        <div id="custom-sound-group" class="field-group" hidden>
+                            <label for="custom-sound-input" class="field-label">Upload custom sound:</label>
+                            <input type="file" id="custom-sound-input" name="customSound" class="field-file"
+                                accept="audio/*" />
+                            <small class="field-hint">Formati consigliati: .mp3, .wav, .ogg</small>
+                        </div>
+
+                        <!-- Toggle abilitazione suono -->
+                        <label class="toggle-row" for="sound-toggle">
+                            <span class="toggle-switch">
+                                <input type="checkbox" id="sound-toggle" name="soundEnabled" class="toggle-input"
+                                    checked />
+                                <span class="toggle-slider" aria-hidden="true"></span>
+                            </span>
+                            <span class="toggle-content">
+                                <span class="toggle-title">Play sound when timer finishes</span>
+                            </span>
+                        </label>
+
+                        <!-- Slider volume -->
+                        <div class="field-group">
+                            <label for="volume-slider" class="field-label">Alert volume</label>
+                            <input type="range" id="volume-slider" name="volume" class="field-range" min="0" max="1"
+                                step="0.05" value="1" />
+                        </div>
+                    </section>
+                </div>
             </div>
 
-            <!-- Rimuovi l'attributo "hidden" quando l'utente sceglie "custom" -->
-            <div id="custom-bg-group" class="field-group" hidden>
-              <label for="custom-bg-input" class="field-label">Upload background image:</label>
-              <input
-                type="file"
-                id="custom-bg-input"
-                name="customBg"
-                class="field-file"
-                accept="image/*"
-              />
-              <small class="field-hint">Formati consigliati: .webp, .jpg, .png</small>
-            </div>
+            <!-- Footer fisso sotto tutte le tab -->
+            <footer class="settings-footer">
+                <button type="button" id="reset-settings-btn" class="btn-danger-outline">
+                    Reset all
+                </button>
 
-            <div class="field-group">
-              <label for="font-select" class="field-label">Select font:</label>
-              <select id="font-select" name="font" class="field-select">
-                <option value="space-grotesk" selected>Space Grotesk</option>
-                <option value="inter">Inter</option>
-                <option value="poppins">Poppins</option>
-                <option value="jetbrains-mono">JetBrains Mono</option>
-                <option value="lora">Lora (Serif)</option>
-              </select>
-            </div>
-
-            <!-- Toggle notifiche browser -->
-            <label class="toggle-row" for="notify-toggle">
-              <span class="toggle-switch">
-                <input type="checkbox" id="notify-toggle" name="notifications" class="toggle-input" />
-                <span class="toggle-slider" aria-hidden="true"></span>
-              </span>
-              <span class="toggle-content">
-                <span class="toggle-title">
-                  Show browser notification when timer finishes
-                </span>
-              </span>
-            </label>
-          </section>
-
-          <!-- TAB 2: TIMERS -->
-          <section class="tab-panel" data-panel="timers" role="tabpanel" hidden>
-            <div class="field-group">
-              <label for="pomodoro-input" class="field-label">Pomodoro</label>
-              <input
-                type="number"
-                id="pomodoro-input"
-                name="pomodoro"
-                class="field-input"
-                value="25"
-                min="1"
-                max="180"
-                required
-              />
-              <small class="field-hint">minutes</small>
-            </div>
-
-            <div class="field-group">
-              <label for="short-break-input" class="field-label">Short Break</label>
-              <input
-                type="number"
-                id="short-break-input"
-                name="shortBreak"
-                class="field-input"
-                value="5"
-                min="1"
-                max="60"
-                required
-              />
-              <small class="field-hint">minutes</small>
-            </div>
-
-            <div class="field-group">
-              <label for="long-break-input" class="field-label">Long Break</label>
-              <input
-                type="number"
-                id="long-break-input"
-                name="longBreak"
-                class="field-input"
-                value="10"
-                min="1"
-                max="90"
-                required
-              />
-              <small class="field-hint">minutes</small>
-            </div>
-
-            <!-- Toggle sequenza automatica 4x -->
-            <label class="toggle-row" for="sequence-toggle">
-              <span class="toggle-switch">
-                <input type="checkbox" id="sequence-toggle" name="useSequence" class="toggle-input" />
-                <span class="toggle-slider" aria-hidden="true"></span>
-              </span>
-              <span class="toggle-content">
-                <span class="toggle-title">
-                  Use the Pomodoro sequence: Pomodoro &rarr; short break, repeat 4x, then one long break
-                </span>
-                <small class="field-hint">
-                  Number of Pomodoros complete is indicated with dots under 'Pomodoro'
-                </small>
-              </span>
-            </label>
-          </section>
-
-          <!-- TAB 3: SOUNDS -->
-          <section class="tab-panel" data-panel="sounds" role="tabpanel" hidden>
-            <div class="field-group">
-              <label for="sound-select" class="field-label">Select alert sound:</label>
-              <div class="select-with-btn">
-                <select id="sound-select" name="sound" class="field-select">
-                  <option value="bell" selected>Bell</option>
-                  <option value="chime">Soft Chime</option>
-                  <option value="digital">Digital Beep</option>
-                  <option value="lofi">Lo-Fi Ping</option>
-                  <option value="custom">Custom sound...</option>
-                </select>
-                <button type="button" id="test-sound-btn" class="secondary-btn">Test</button>
-              </div>
-            </div>
-
-            <!-- Rimuovi l'attributo "hidden" quando l'utente sceglie "custom" -->
-            <div id="custom-sound-group" class="field-group" hidden>
-              <label for="custom-sound-input" class="field-label">Upload custom sound:</label>
-              <input
-                type="file"
-                id="custom-sound-input"
-                name="customSound"
-                class="field-file"
-                accept="audio/*"
-              />
-              <small class="field-hint">Formati consigliati: .mp3, .wav, .ogg</small>
-            </div>
-
-            <!-- Toggle abilitazione suono -->
-            <label class="toggle-row" for="sound-toggle">
-              <span class="toggle-switch">
-                <input
-                  type="checkbox"
-                  id="sound-toggle"
-                  name="soundEnabled"
-                  class="toggle-input"
-                  checked
-                />
-                <span class="toggle-slider" aria-hidden="true"></span>
-              </span>
-              <span class="toggle-content">
-                <span class="toggle-title">Play sound when timer finishes</span>
-              </span>
-            </label>
-
-            <!-- Slider volume -->
-            <div class="field-group">
-              <label for="volume-slider" class="field-label">Alert volume</label>
-              <input
-                type="range"
-                id="volume-slider"
-                name="volume"
-                class="field-range"
-                min="0"
-                max="1"
-                step="0.05"
-                value="1"
-              />
-            </div>
-          </section>
-        </div>
-      </div>
-
-      <!-- Footer fisso sotto tutte le tab -->
-      <footer class="settings-footer">
-        <button type="button" id="reset-settings-btn" class="btn-danger-outline">
-          Reset all
-        </button>
-
-        <div class="footer-right">
-          <button type="button" id="close-settings-btn" class="btn-muted">
-            Close
-          </button>
-          <button type="submit" id="save-settings-btn" class="btn-primary">
-            Save changes
-          </button>
-        </div>
-      </footer>
-    </form>
-  </dialog>
+                <div class="footer-right">
+                    <button type="button" id="close-settings-btn" class="btn-muted">
+                        Close
+                    </button>
+                    <button type="submit" id="save-settings-btn" class="btn-primary">
+                        Save changes
+                    </button>
+                </div>
+            </footer>
+        </form>
+    </dialog>
 </body>
+
 </html>

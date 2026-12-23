@@ -7,17 +7,16 @@
 
 /* --- Preset temi --- */
 body[data-theme="seoul"] {
-  background-image: linear-gradient(
-    180deg,
-    #d66d2e 0%,
-    #b84a2d 38%,
-    #6d2c36 72%,
-    #21141e 100%
-  );
+  background-image: linear-gradient(180deg,
+      #d66d2e 0%,
+      #b84a2d 38%,
+      #6d2c36 72%,
+      #21141e 100%);
 }
 
 body[data-theme="dark"] {
-  background-color: #191919; /* Stesso tono della dark mode di Notion */
+  background-color: #191919;
+  /* Stesso tono della dark mode di Notion */
   background-image: none;
 }
 
@@ -27,21 +26,17 @@ body[data-theme="dark"] .bg-overlay {
 }
 
 body[data-theme="midnight"] {
-  background-image: linear-gradient(
-    180deg,
-    #0f172a 0%,
-    #1e293b 55%,
-    #0b1120 100%
-  );
+  background-image: linear-gradient(180deg,
+      #0f172a 0%,
+      #1e293b 55%,
+      #0b1120 100%);
 }
 
 body[data-theme="forest"] {
-  background-image: linear-gradient(
-    180deg,
-    #1e3a34 0%,
-    #2d5247 48%,
-    #11211d 100%
-  );
+  background-image: linear-gradient(180deg,
+      #1e3a34 0%,
+      #2d5247 48%,
+      #11211d 100%);
 }
 
 body[data-theme="custom"] {

@@ -149,18 +149,18 @@
 }
 
 /* Stato acceso: binario bianco e pallino grigio scuro a destra */
-.toggle-input:checked + .toggle-slider {
+.toggle-input:checked+.toggle-slider {
   background-color: var(--text-light);
   border-color: var(--text-light);
 }
 
-.toggle-input:checked + .toggle-slider::after {
+.toggle-input:checked+.toggle-slider::after {
   transform: translate(18px, -50%);
   background-color: #77777d;
 }
 
 /* Focus visibile navigando con il tasto Tab */
-.toggle-input:focus-visible + .toggle-slider {
+.toggle-input:focus-visible+.toggle-slider {
   outline: 2px solid var(--text-light);
   outline-offset: 2px;
 }
@@ -192,13 +192,11 @@
 .field-range::-webkit-slider-runnable-track {
   height: 8px;
   border-radius: 999px;
-  background: linear-gradient(
-    to right,
-    var(--text-light) 0%,
-    var(--text-light) var(--volume-percent),
-    rgba(255, 255, 255, 0.25) var(--volume-percent),
-    rgba(255, 255, 255, 0.25) 100%
-  );
+  background: linear-gradient(to right,
+      var(--text-light) 0%,
+      var(--text-light) var(--volume-percent),
+      rgba(255, 255, 255, 0.25) var(--volume-percent),
+      rgba(255, 255, 255, 0.25) 100%);
 }
 
 .field-range::-webkit-slider-thumb {
@@ -209,7 +207,8 @@
   border-radius: 50%;
   background-color: var(--text-light);
   border: none;
-  margin-top: -5px; /* Centra il pallino verticalmente sulla barra da 8px */
+  margin-top: -5px;
+  /* Centra il pallino verticalmente sulla barra da 8px */
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 
