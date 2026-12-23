@@ -1,0 +1,75 @@
+/* =========================================================
+   VARIABILI GLOBALI, RESET E STRUTTURA BASE
+   ========================================================= */
+:root {
+  /* Palette interfaccia timer */
+  --text-light: #ffffff;
+  --text-dark: #111111;
+  --pill-border: rgba(255, 255, 255, 0.85);
+
+  /* Palette modale impostazioni */
+  --modal-bg: #000000;
+  --modal-border: #2a2a2c;
+  --input-border: #66666a;
+  --input-border-focus: #ffffff;
+  --text-muted: #9a9aa0;
+  --danger: #e5484d;
+  --btn-muted-bg: #5c6066;
+
+  /* Font attivo (sovrascritto da themes.css in base a data-font) */
+  --font-main: "Space Grotesk", sans-serif;
+
+  /* Immagine personalizzata scelta dall'utente */
+  --custom-bg-image: none;
+
+  /* Percentuale riempimento bianco dello slider volume (0%–100%) */
+  --volume-percent: 100%;
+}
+
+/* Reset compatto per avere misure coerenti su tutti i browser */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fa vincere sempre l'attributo HTML "hidden" su display: flex/grid */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* Evita scrollbar superflue nell'iframe di Notion */
+}
+
+body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-main);
+  color: var(--text-light);
+  background-color: #191919; /* Colore di fallback */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 16px;
+}
+
+/* Velatura scura sopra lo sfondo per mantenere leggibili scritte e bottoni bianchi */
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 12, 6, 0.16) 0%,
+    rgba(18, 8, 6, 0.36) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}

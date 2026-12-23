@@ -1,0 +1,70 @@
+/* =========================================================
+   TEMI DI SFONDO E FONT
+   Quando aggiungerai le tue immagini in assets/backgrounds/,
+   sostituisci il gradiente con:
+   background-image: url("../assets/backgrounds/nome-file.webp");
+   ========================================================= */
+
+/* --- Preset temi --- */
+body[data-theme="seoul"] {
+  background-image: linear-gradient(
+    180deg,
+    #d66d2e 0%,
+    #b84a2d 38%,
+    #6d2c36 72%,
+    #21141e 100%
+  );
+}
+
+body[data-theme="dark"] {
+  background-color: #191919; /* Stesso tono della dark mode di Notion */
+  background-image: none;
+}
+
+/* Sul tema minimal scuro rimuove la velatura per non alterare #191919 */
+body[data-theme="dark"] .bg-overlay {
+  background: none;
+}
+
+body[data-theme="midnight"] {
+  background-image: linear-gradient(
+    180deg,
+    #0f172a 0%,
+    #1e293b 55%,
+    #0b1120 100%
+  );
+}
+
+body[data-theme="forest"] {
+  background-image: linear-gradient(
+    180deg,
+    #1e3a34 0%,
+    #2d5247 48%,
+    #11211d 100%
+  );
+}
+
+body[data-theme="custom"] {
+  background-image: var(--custom-bg-image);
+}
+
+/* --- Preset font --- */
+body[data-font="space-grotesk"] {
+  --font-main: "Space Grotesk", sans-serif;
+}
+
+body[data-font="inter"] {
+  --font-main: "Inter", sans-serif;
+}
+
+body[data-font="poppins"] {
+  --font-main: "Poppins", sans-serif;
+}
+
+body[data-font="jetbrains-mono"] {
+  --font-main: "JetBrains Mono", monospace;
+}
+
+body[data-font="lora"] {
+  --font-main: "Lora", serif;
+}

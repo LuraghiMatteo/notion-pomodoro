@@ -1,0 +1,236 @@
+/* =========================================================
+   CAMPI DEL FORM: SELECT, INPUT, FILE, TOGGLE E SLIDER
+   ========================================================= */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.field-hint {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.field-select,
+.field-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-light);
+  background-color: var(--modal-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.field-select {
+  cursor: pointer;
+}
+
+.field-select option {
+  background-color: #141416;
+  color: var(--text-light);
+}
+
+.field-select:focus,
+.field-input:focus {
+  border-color: var(--input-border-focus);
+}
+
+/* Riga select + pulsante Test nella tab Sounds */
+.select-with-btn {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.secondary-btn {
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-light);
+  background-color: #1a1a1d;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  padding: 0 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.secondary-btn:hover {
+  background-color: #26262b;
+  border-color: var(--text-light);
+}
+
+/* Input caricamento file (sfondo e audio custom) */
+.field-file {
+  font-family: inherit;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.field-file::file-selector-button {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  background-color: var(--text-light);
+  border: none;
+  border-radius: 999px;
+  padding: 6px 14px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.field-file::file-selector-button:hover {
+  opacity: 0.9;
+}
+
+/* --- Toggle switch personalizzato --- */
+.toggle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 24px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* La checkbox vera resta accessibile da tastiera ma invisibile */
+.toggle-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Binario del toggle (spento) */
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background-color: #2d2d30;
+  border: 2px solid #8a8a90;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Pallino interno (spento) */
+.toggle-slider::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  top: 50%;
+  left: 3px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background-color: #8a8a90;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* Stato acceso: binario bianco e pallino grigio scuro a destra */
+.toggle-input:checked + .toggle-slider {
+  background-color: var(--text-light);
+  border-color: var(--text-light);
+}
+
+.toggle-input:checked + .toggle-slider::after {
+  transform: translate(18px, -50%);
+  background-color: #77777d;
+}
+
+/* Focus visibile navigando con il tasto Tab */
+.toggle-input:focus-visible + .toggle-slider {
+  outline: 2px solid var(--text-light);
+  outline-offset: 2px;
+}
+
+.toggle-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.toggle-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-light);
+}
+
+/* --- Slider del volume --- */
+.field-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Chrome / Edge / Safari */
+.field-range::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--text-light) 0%,
+    var(--text-light) var(--volume-percent),
+    rgba(255, 255, 255, 0.25) var(--volume-percent),
+    rgba(255, 255, 255, 0.25) 100%
+  );
+}
+
+.field-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--text-light);
+  border: none;
+  margin-top: -5px; /* Centra il pallino verticalmente sulla barra da 8px */
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+/* Firefox */
+.field-range::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.field-range::-moz-range-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--text-light);
+}
+
+.field-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--text-light);
+  border: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}

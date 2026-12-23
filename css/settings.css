@@ -1,0 +1,178 @@
+/* =========================================================
+   MODALE IMPOSTAZIONI (<dialog>), TAB, FOOTER E RESPONSIVE
+   Usiamo .settings-dialog[open] così il dialog chiuso resta
+   nascosto come previsto da HTML5.
+   ========================================================= */
+.settings-dialog {
+  margin: auto;
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  padding: clamp(18px, 4vw, 28px);
+  background-color: var(--modal-bg);
+  color: var(--text-light);
+  border: 1px solid var(--modal-border);
+  border-radius: 16px;
+  font-family: "Inter", "Space Grotesk", sans-serif;
+  color-scheme: dark; /* Scurisce scrollbar e dropdown nativi */
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.settings-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(4px);
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0; /* Abilita lo scroll interno dei pannelli */
+  gap: 20px;
+}
+
+/* Griglia a 2 colonne: sidebar a sinistra + pannello a destra */
+.settings-body {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 28px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* --- Sidebar tab --- */
+.settings-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.tab-btn {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.78);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 4px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab-btn:hover {
+  color: var(--text-light);
+}
+
+.tab-btn.active {
+  color: var(--text-light);
+  border-bottom-color: var(--text-light);
+}
+
+/* --- Area contenuto tab --- */
+.settings-panels {
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* --- Footer fisso con azioni --- */
+.settings-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--modal-border);
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-danger-outline,
+.btn-muted,
+.btn-primary {
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-danger-outline {
+  color: var(--danger);
+  background: transparent;
+  border: 1px solid rgba(229, 72, 77, 0.65);
+}
+
+.btn-danger-outline:hover {
+  background-color: rgba(229, 72, 77, 0.12);
+}
+
+.btn-muted {
+  color: var(--text-light);
+  background-color: var(--btn-muted-bg);
+  border: none;
+}
+
+.btn-muted:hover {
+  opacity: 0.9;
+}
+
+.btn-primary {
+  color: var(--text-dark);
+  background-color: var(--text-light);
+  border: none;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+.btn-danger-outline:active,
+.btn-muted:active,
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* --- Responsive: se il blocco su Notion è stretto, le tab passano in alto --- */
+@media (max-width: 480px) {
+  .settings-body {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .settings-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-bottom: 1px solid var(--modal-border);
+    padding-bottom: 10px;
+  }
+
+  .btn-danger-outline,
+  .btn-muted,
+  .btn-primary {
+    padding: 8px 14px;
+    font-size: 0.84rem;
+  }
+}
